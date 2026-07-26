@@ -1,0 +1,19 @@
+#!/bin/bash
+# 読み取り専用の検知スクリプト。
+#  - 報告することがあれば Markdown を標準出力に emit する。
+#  - 何もなければ何も出力しない（または NO_PROPOSAL の1語）→ 静かに終了。
+# !!! ここで状態を変更しない（提案・報告のみ。適用は autopilot-review 経由の人手承認後）!!!
+set -uo pipefail
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:${HOME}/.local/bin"
+
+# --- ここに検知ロジックを書く ---
+# 例（proposal）:
+#   N=$(gh issue list --repo owner/repo --state open --no-assignee --json number | jq length)
+#   [ "$N" -eq 0 ] && { echo NO_PROPOSAL; exit 0; }
+#   echo "未割り当てIssueが ${N} 件あります。autopilot-review で確認してください。"
+#
+# 例（report）:
+#   echo "## 今週の集計"
+#   echo "- ..."
+
+echo NO_PROPOSAL

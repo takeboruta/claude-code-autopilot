@@ -1,0 +1,10 @@
+# autopilot ジョブ設定（bash が source する。KEY=value のみ・コメント可）
+ENABLED=1
+MODE=__MODE__            # report=毎回上書きレポート / proposal=inboxに追記+承認適用
+GATE=weekly             # workhours | daily | weekly
+GATE_DOW=1              # weekly時: 1=月 .. 7=日
+GATE_HOUR=8            # daily/weekly時: この時刻(時, 24h)以降のtickで発火
+GATE_START=9           # workhours時: 稼働開始(時)
+GATE_END=19            # workhours時: 稼働終了(この時未満)
+DETECTOR=detector.sh
+NOTIFY_TITLE="__NAME__"
